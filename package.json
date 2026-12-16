@@ -1,6 +1,6 @@
 {
   "name": "@lazco/pi-session-title",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Pi extension: name each session with a short title from a model you choose, at the time you choose",
   "type": "module",
   "license": "AGPL-3.0-or-later",
