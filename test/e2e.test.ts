@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { mkdir, mkdtemp, readdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -79,7 +79,7 @@ export default function (pi) {
   } finally {
     server.closeAllConnections();
     await new Promise<void>((resolveClosed, reject) => server.close((error) => error ? reject(error) : resolveClosed()));
-    await executeFile("trash", [directory]);
+    await rm(directory, { recursive: true, force: true });
   }
 });
 
@@ -149,7 +149,7 @@ test("the CLI gives the title model recent progress even after a long answer", a
   } finally {
     server.closeAllConnections();
     await new Promise<void>((resolveClosed, reject) => server.close((error) => error ? reject(error) : resolveClosed()));
-    await executeFile("trash", [directory]);
+    await rm(directory, { recursive: true, force: true });
   }
 });
 
@@ -243,7 +243,7 @@ async function titleRequestsOnTheWire(api: WireApi, modelFields: Record<string, 
   } finally {
     server.closeAllConnections();
     await new Promise<void>((resolveClosed, reject) => server.close((error) => error ? reject(error) : resolveClosed()));
-    await executeFile("trash", [directory]);
+    await rm(directory, { recursive: true, force: true });
   }
 }
 
