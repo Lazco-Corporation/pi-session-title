@@ -1,0 +1,53 @@
+{
+  "name": "@lazco/pi-session-title",
+  "version": "0.0.0",
+  "description": "Pi extension: name each session with a short title from a model you choose, at the time you choose",
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "author": "Lazco Corporation (拉資科科技有限公司)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lazco-Corporation/pi-session-title.git"
+  },
+  "homepage": "https://github.com/Lazco-Corporation/pi-session-title#readme",
+  "bugs": {
+    "url": "https://github.com/Lazco-Corporation/pi-session-title/issues"
+  },
+  "keywords": [
+    "pi",
+    "pi-extension",
+    "pi-package",
+    "coding-agent",
+    "session-title",
+    "session-name",
+    "title-generation"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "1.7.0",
+    "@earendil-works/pi-coding-agent": "1.7.0",
+    "@types/node": "^22.20.1",
+    "typescript": "^5.9.2"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types test/*.test.ts",
+    "release": "bash scripts/release.sh"
+  }
+}
